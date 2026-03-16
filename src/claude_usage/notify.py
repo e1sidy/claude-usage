@@ -116,9 +116,12 @@ def smart_notify(summary: SessionSummary, tz_name: str = "Asia/Kolkata") -> None
     if not _should_notify(alert_type):
         return
 
-    title = f"Claude: {tokens_str} tokens | {remaining / 60:.1f}h left"
-    subtitle = f"Resets {reset_str} | Cost: {cost_str}"
-    body = f"{msg} | Burn: {burn_str}"
+    token_limit_str = format_tokens(summary.plan.token_limit)
+    cost_limit_str = format_cost(summary.plan.cost_limit)
+
+    title = f"Claude: {tokens_str}/{token_limit_str} ({token_pct:.0f}%) | {remaining / 60:.1f}h left"
+    subtitle = f"Cost: {cost_str}/{cost_limit_str} ({cost_pct:.0f}%) | Resets {reset_str}"
+    body = f"{msg} | Burn: {burn_str} | Msgs: {block.messages_count}/{summary.plan.messages_limit}"
 
     send_notification(title, subtitle, body, sound)
     _mark_notified(alert_type)
