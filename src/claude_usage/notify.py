@@ -119,9 +119,14 @@ def smart_notify(summary: SessionSummary, tz_name: str = "Asia/Kolkata") -> None
     token_limit_str = format_tokens(summary.plan.token_limit)
     cost_limit_str = format_cost(summary.plan.cost_limit)
 
+    # Expected burn rate = rate to use full limit evenly over 5h
+    total_session_min = (block.end_time - block.start_time).total_seconds() / 60
+    expected_tpm = summary.plan.token_limit / total_session_min if total_session_min > 0 else 0
+    current_tpm = summary.burn_rate.tokens_per_minute
+
     title = f"Claude: {tokens_str}/{token_limit_str} ({token_pct:.0f}%) | {remaining / 60:.1f}h left"
     subtitle = f"Cost: {cost_str}/{cost_limit_str} ({cost_pct:.0f}%) | Resets {reset_str}"
-    body = f"{msg} | Burn: {burn_str} | Msgs: {block.messages_count}/{summary.plan.messages_limit}"
+    body = f"{msg} | Burn: {current_tpm:.0f}/{expected_tpm:.0f} tok/min | Msgs: {block.messages_count}/{summary.plan.messages_limit}"
 
     send_notification(title, subtitle, body, sound)
     _mark_notified(alert_type)
