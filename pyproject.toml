@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-usage"
+version = "1.0.0"
+description = "Claude Code usage monitor with real-time TUI and macOS notifications"
+requires-python = ">=3.11"
+dependencies = [
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+claude-usage = "claude_usage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

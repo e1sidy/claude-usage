@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.claude-usage.notify</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/sanchitjaiswal/.pyenv/versions/3.12.6/bin/python3</string>
+        <string>-m</string>
+        <string>claude_usage</string>
+        <string>status</string>
+        <string>--notify</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>StandardOutPath</key>
+    <string>/tmp/claude-usage-notify.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/claude-usage-notify.err</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/sanchitjaiswal/.pyenv/versions/3.12.6/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>PYTHONPATH</key>
+        <string>/Users/sanchitjaiswal/cbx1/jarvis-ai-assistant/jarvis-assistant/scripts/claude-usage/src</string>
+    </dict>
+</dict>
+</plist>
