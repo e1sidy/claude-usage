@@ -126,7 +126,8 @@ def smart_notify(summary: SessionSummary, tz_name: str = "Asia/Kolkata") -> None
 
     title = f"Claude: {tokens_str}/{token_limit_str} ({token_pct:.0f}%) | {remaining / 60:.1f}h left"
     subtitle = f"Cost: {cost_str}/{cost_limit_str} ({cost_pct:.0f}%) | Resets {reset_str}"
-    body = f"{msg} | Burn: {current_tpm:.0f}/{expected_tpm:.0f} tok/min | Msgs: {block.messages_count}/{summary.plan.messages_limit}"
+    burn_pct = (current_tpm / expected_tpm * 100) if expected_tpm > 0 else 0
+    body = f"{msg} | Burn: {burn_pct:.0f}% of expected | Msgs: {block.messages_count}/{summary.plan.messages_limit}"
 
     send_notification(title, subtitle, body, sound)
     _mark_notified(alert_type)
